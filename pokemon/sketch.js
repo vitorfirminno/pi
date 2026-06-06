@@ -36,12 +36,11 @@ function draw() {
   
   translate(width / 2, height / 2);
 
-
   push(); 
   noStroke();
 
   fill(255, 223, 0); 
-  circle(250, -250, 150); 
+  circle(450, -400, 250); 
   
 
   fill(34, 139, 34); 
@@ -51,15 +50,22 @@ function draw() {
   stroke(150);
   line(-width/2, 0, width/2, 0); 
   
-  image(charmander, -250, -90, 150, 150);
+  image(charmander, -400, -90, 150, 150);
   image(squirtle, -80, -120, 200, 200);
-  image(bulbasaur, 100, -120, 200, 200);
+  image(bulbasaur, 300, -120, 200, 200);
   
   let mx = mouseX - width / 2;
   
   if (ESTADO === 'SEGURANDO') {
     bolaX = mx;
     bolaY = 250; 
+
+  fill('white'); 
+
+  textSize(32); 
+  textAlign(CENTER, CENTER); 
+  
+  text('Escolha seu Pokemon', 0, -450);
   } 
   else if (ESTADO === 'LANCANDO') {
     bolaY += velY; 
@@ -68,15 +74,32 @@ function draw() {
     velY += gravidade; 
     rot += 0.1; 
     
-    if (bolaX > -250 && bolaX < -100 && bolaY > -90 && bolaY < 60) {
+    if (bolaX > -400 && bolaX < -250 && bolaY > -90 && bolaY < 60) {
+      fill('red'); 
+
+      textSize(32); 
+      textAlign(CENTER, CENTER); 
+      text('Charmander', 0, -250);
+
       charmanderSound.play()
     }
     
     else if (bolaX > -80 && bolaX < 120 && bolaY > -120 && bolaY < 80) {
+      fill('blue'); 
+
+      textSize(32); 
+      textAlign(CENTER, CENTER); 
+      text('Squirtle', 0, -250)
      squirtleSound.play()
     }
     
-    else if (bolaX > 100 && bolaX < 300 && bolaY > -120 && bolaY < 80) {
+    else if (bolaX > 350 && bolaX < 550 && bolaY > -120 && bolaY < 80) {
+
+    fill('green'); 
+
+    textSize(32); 
+    textAlign(CENTER, CENTER); 
+    text('Bulbassauro', 0, -250)
     bulbasaurSound.play()
     }
     
